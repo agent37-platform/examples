@@ -61,7 +61,7 @@ Full API reference: [agent37.com/docs](https://www.agent37.com/docs). For coding
 
 ## What it costs
 
-Per user: an Agent37 instance at the 2 vCPU / 4 GB shape bills about $0.36 a month asleep and $4.76 a month if it never sleeps, plus the model spend its $2 budget caps. Inkbox is free for 3 users, $30 a month for 10, and $200 a month for 100.
+Per user: an Agent37 instance at the 2 vCPU / 4 GB shape bills about $0.32 a month asleep and $4.72 a month if it never sleeps, plus the model spend its $2 budget caps. Inkbox is free for 3 users, $30 a month for 10, and $200 a month for 100.
 
 ## Deliberately left out
 

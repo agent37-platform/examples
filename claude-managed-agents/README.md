@@ -78,7 +78,7 @@ For a single always-on worker that serves sessions one at a time, see the [guide
 
 ## What it costs
 
-Each instance is the default 2 vCPU / 4 GB shape: $4.76 a month if it never slept, metered per minute while awake, and disk alone (about $0.36 a month) while asleep. A session that works ten minutes a day comes to about $0.40 a month on Agent37. Model usage bills to your Claude account.
+Each instance is the default 2 vCPU / 4 GB shape: $4.72 a month if it never slept, metered per minute while awake, and disk alone (about $0.32 a month) while asleep. A session that works ten minutes a day comes to about $0.35 a month on Agent37. Model usage bills to your Claude account.
 
 Instances outlive their sessions. Delete one when you are done with its session:
 

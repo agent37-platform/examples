@@ -26,7 +26,7 @@ Open [http://localhost:3000](http://localhost:3000), create an agent, wait for t
 
 ## What it costs
 
-Creating an instance requires about $0.16 of wallet balance (one day of compute) but debits nothing, and grants the instance a $2 managed LLM budget. Compute is metered per minute at $4.76 per month while the instance runs, and deleting it ends billing on the spot. The databases are free until claimed; once claimed they are on the user's own Neon plan.
+Creating an instance requires about $0.16 of wallet balance (one day of compute) but debits nothing, and grants the instance a $2 managed LLM budget. Compute is metered per minute at $4.72 per month while the instance runs, and deleting it ends billing on the spot. The databases are free until claimed; once claimed they are on the user's own Neon plan.
 
 ## How it works
 

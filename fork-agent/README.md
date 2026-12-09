@@ -18,7 +18,7 @@ Open [http://localhost:3000](http://localhost:3000), create an agent, click **Ch
 
 ## What it costs
 
-Each attempt is a full instance for as long as the round lasts: about $0.16 of balance to create (nothing debited), compute metered per minute at $4.76 per month, and a $1 managed LLM top-up. A Neon branch shares its parent's storage until it diverges, and its compute scales to zero when idle. Deleting attempts ends both on the spot.
+Each attempt is a full instance for as long as the round lasts: about $0.16 of balance to create (nothing debited), compute metered per minute at $4.72 per month, and a $1 managed LLM top-up. A Neon branch shares its parent's storage until it diverges, and its compute scales to zero when idle. Deleting attempts ends both on the spot.
 
 ## How it works
 

@@ -41,7 +41,7 @@ A new tunnel URL is fine: the app notices on the next page load and rewrites the
 
 ## What it costs
 
-Each visitor gets one instance on the smallest shape (2 vCPU / 4 GB), $4.76 per month if it never slept. This example turns on auto-sleep with a 30-minute idle timeout, so between conversations and check-ins it bills disk alone; crons and your messages wake it. Every instance gets a $5 monthly cap on managed services (the LLM, web search, app calls), and those calls draw your wallet. Reset deletes the instance and billing for it ends. With the desktop template, an open computer pane in a visible tab keeps the instance awake (see [below](#watch-and-take-over-its-computer)).
+Each visitor gets one instance on the smallest shape (2 vCPU / 4 GB), $4.72 per month if it never slept. This example turns on auto-sleep with a 30-minute idle timeout, so between conversations and check-ins it bills disk alone; crons and your messages wake it. Every instance gets a $5 monthly cap on managed services (the LLM, web search, app calls), and those calls draw your wallet. Reset deletes the instance and billing for it ends. With the desktop template, an open computer pane in a visible tab keeps the instance awake (see [below](#watch-and-take-over-its-computer)).
 
 ## How it maps to the API
 

@@ -28,7 +28,7 @@ A quick tunnel gets a new URL each run. That is fine: when the server starts wit
 
 ## What it costs
 
-Each user gets one `agent37-hermes` instance (or one from your `DESKTOP_TEMPLATE`, same price) on the smallest shape (2 vCPU / 4 GB, $4.76 per month while awake), created with `auto_sleep`, so a computer nobody is using sleeps and bills disk alone (about $0.36 per month) until a chat or a routine wakes it. Set `INSTANCE_SHAPE=4/8` ($9.34 per month) when several Bots work at once: they share one CPU and memory. Every computer gets a $2 managed LLM budget. Creating one needs about $0.16 of wallet balance (one day of compute) but debits nothing. **Delete my computer** in Settings ends billing on the spot.
+Each user gets one `agent37-hermes` instance (or one from your `DESKTOP_TEMPLATE`, same price) on the smallest shape (2 vCPU / 4 GB, $4.72 per month while awake), created with `auto_sleep`, so a computer nobody is using sleeps and bills disk alone (about $0.32 per month) until a chat or a routine wakes it. Set `INSTANCE_SHAPE=4/8` ($9.28 per month) when several Bots work at once: they share one CPU and memory. Every computer gets a $2 managed LLM budget. Creating one needs about $0.16 of wallet balance (one day of compute) but debits nothing. **Delete my computer** in Settings ends billing on the spot.
 
 ## How it maps to the API
 

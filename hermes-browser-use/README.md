@@ -55,7 +55,7 @@ An `org` that is a consumer internet provider (Charter, Comcast, and the like) m
 
 ## What it costs
 
-Browser Use bills each browser at $0.02 an hour by the minute until it times out, plus proxy traffic ([pricing](https://browser-use.com/pricing)), so a user who browses once costs about half a cent plus traffic. Each Agent37 agent is an `agent37-hermes` instance on the smallest shape ($4.76 per month while awake) with the $2 monthly LLM budget `create-agent.js` gives it.
+Browser Use bills each browser at $0.02 an hour by the minute until it times out, plus proxy traffic ([pricing](https://browser-use.com/pricing)), so a user who browses once costs about half a cent plus traffic. Each Agent37 agent is an `agent37-hermes` instance on the smallest shape ($4.72 per month while awake) with the $2 monthly LLM budget `create-agent.js` gives it.
 
 ## Use it in your app
 

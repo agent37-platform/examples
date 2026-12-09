@@ -91,7 +91,7 @@ function AgentsPage() {
           <h2 className="mb-2 text-xl font-semibold text-stone-900">No agents yet</h2>
           <p className="mx-auto max-w-xl">
             Create one, then ask it for an app that keeps data. Every app gets its own Postgres database on Neon, free for 72 hours, and you claim the ones
-            you want to keep. The smallest instance costs $4.76 per month from your wallet, metered per minute while you hold it.
+            you want to keep. The smallest instance costs $4.72 per month from your wallet, metered per minute while you hold it.
           </p>
         </div>
       `}

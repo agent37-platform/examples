@@ -32,7 +32,7 @@ Open [http://localhost:3104](http://localhost:3104), tell it your name, name you
 
 ## What it costs
 
-Each visitor gets one `agent37-hermes` instance on the smallest shape with `auto_sleep` on and a 30-minute idle window: awake time bills $4.76 per month pro rata, asleep time bills its disk alone (about $0.36 per month). Each instance also gets a $2 monthly managed allowance (`budget.monthly_cap_micros`) for its model, search and app calls, the way Muse gives each user a weekly allowance; raise it for paying users. The daily ideas run and every reminder or check-in is one agent turn. Reset deletes the instance and ends its billing.
+Each visitor gets one `agent37-hermes` instance on the smallest shape with `auto_sleep` on and a 30-minute idle window: awake time bills $4.72 per month pro rata, asleep time bills its disk alone (about $0.32 per month). Each instance also gets a $2 monthly managed allowance (`budget.monthly_cap_micros`) for its model, search and app calls, the way Muse gives each user a weekly allowance; raise it for paying users. The daily ideas run and every reminder or check-in is one agent turn. Reset deletes the instance and ends its billing.
 
 ## How it maps to the API
 
