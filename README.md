@@ -25,6 +25,7 @@ Small, single-purpose apps that each teach one part of the API.
 | [android-cloud-phone](./android-cloud-phone) | An Android phone in the cloud: create a VM instance with the emulator already on it, drive it with ADB, and watch the screen from a browser tab. |
 | [claude-managed-agents](./claude-managed-agents) | Claude Managed Agents with one instance per session: the agent's files persist between turns, the instance sleeps while you are away, and sessions run in parallel. |
 | [hermes-browser-use](./hermes-browser-use) | Browser Use Cloud browsers for every user's Hermes agent without your Browser Use key in their sandbox: a small broker hands each agent a per-user link to its own browser. |
+| [eve](./eve) | A Vercel Eve agent on an Agent37 sandbox: one adapter file to copy, a sandbox that sleeps between messages with its servers still running, and browser links to what the agent builds. |
 
 ## Custom images
 

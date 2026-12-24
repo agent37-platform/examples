@@ -1,0 +1,25 @@
+{
+  "name": "eve-agent37",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "A Vercel Eve agent whose sandbox runs on Agent37",
+  "scripts": {
+    "dev": "eve dev",
+    "build": "eve build",
+    "start": "eve start",
+    "typecheck": "tsc"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "ai": "^7.1.4",
+    "eve": "^1.27.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "typescript": "^7.1.2"
+  }
+}
