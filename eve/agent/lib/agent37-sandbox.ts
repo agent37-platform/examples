@@ -23,7 +23,7 @@ export interface Agent37EnvironmentOptions {
   /** A system template or one of your own. Defaults to agent37-base. */
   readonly template?: string;
   readonly type?: "default" | "vm" | "performance";
-  readonly region?: "us" | "eu" | "ap-south";
+  readonly region?: "us" | "us-east" | "us-west" | "eu" | "ap-south";
   readonly resources?: { readonly cpu: number; readonly memory: number; readonly disk?: number };
   readonly env?: Readonly<Record<string, string>>;
   /** Deletes a sandbox that has stayed asleep this long. By default it is kept until its session ends. */
