@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard | AI SDR with Dial</title>
+  <link rel="icon" href="/avatar.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="contact">
+        <div class="who">
+          <span class="initial" id="business-initial" aria-hidden="true"></span>
+          <div>
+            <div class="name" id="business-name"></div>
+            <div class="handle" id="agent-name"></div>
+          </div>
+        </div>
+        <div class="contact-rows">
+          <div class="contact-row">Leads text and call<span id="client-number"></span></div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#leads" data-view="leads">Leads</a>
+        <a href="#followups" data-view="followups">Follow-ups</a>
+        <a href="#test" data-view="test">Test line</a>
+        <a href="#settings" data-view="settings">Settings</a>
+      </nav>
+      <div class="foot">Each lead has its own conversation with the agent.</div>
+    </aside>
+
+    <main class="main">
+      <header class="main-head">
+        <div>
+          <h2 id="view-title"></h2>
+          <div class="sub" id="view-sub"></div>
+        </div>
+        <button id="bell" class="bell ghost" type="button" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16zM10 20a2 2 0 0 0 4 0" stroke-linejoin="round"/></svg>
+          <span id="badge" class="badge hidden"></span>
+        </button>
+      </header>
+      <div id="panel" class="panel hidden"></div>
+
+      <section data-pane="leads" class="column hidden">
+        <form id="lead-form" class="section">
+          <div class="section-title">Add a lead</div>
+          <div class="row wrap" style="gap: 10px">
+            <input id="lead-name" placeholder="Name" style="flex: 1; min-width: 140px" />
+            <input id="lead-phone" type="tel" placeholder="+1 415 555 0100" style="flex: 1; min-width: 160px" required />
+          </div>
+          <input id="lead-context" placeholder="What they asked for (optional)" style="margin-top: 10px" />
+          <label class="row" style="gap: 8px; margin-top: 10px"><input id="lead-consent" type="checkbox" style="width: auto" required /> <span>This lead agreed to be texted.</span></label>
+          <p id="lead-error" class="error-text"></p>
+          <div class="row"><span class="spacer"></span><button class="primary" type="submit">Add and text</button></div>
+        </form>
+        <div class="section">
+          <div class="section-title">Leads <button id="leads-refresh" class="ghost" type="button">Refresh</button></div>
+          <div id="leads"></div>
+        </div>
+        <div id="thread" class="section hidden">
+          <div class="section-title"><span id="thread-title"></span> <button id="thread-call" class="ghost" type="button">Call with Dial</button> <button id="thread-booked" class="ghost" type="button">Mark booked</button></div>
+          <div id="thread-messages" class="messages"></div>
+        </div>
+      </section>
+
+      <section data-pane="followups" class="column hidden">
+        <div class="section">
+          <div class="section-title">Scheduled follow-ups <button id="followups-refresh" class="ghost" type="button">Refresh</button></div>
+          <p class="muted">A follow-up is scheduled after each text that waits for an answer. It is cancelled when the lead replies, opts out, books, or is handed to the team.</p>
+          <div id="followups"></div>
+        </div>
+      </section>
+
+      <section data-pane="test" class="column hidden">
+        <div class="section" id="test-body"></div>
+      </section>
+
+      <section data-pane="settings" class="column hidden">
+        <form id="business-form" class="section">
+          <label for="set-business" style="margin-top: 0">Business name</label>
+          <input id="set-business" required />
+          <label for="set-agent">Name for the agent</label>
+          <input id="set-agent" required />
+          <label for="set-offer">What the business offers</label>
+          <textarea id="set-offer" rows="2"></textarea>
+          <label for="set-qualification">Qualification questions</label>
+          <textarea id="set-qualification" rows="2"></textarea>
+          <label for="set-booking">Booking link</label>
+          <input id="set-booking" type="url" />
+          <label for="set-persona">Tone</label>
+          <textarea id="set-persona" rows="3"></textarea>
+          <div class="row" style="margin-top: 14px"><span id="business-note" class="faint"></span><span class="spacer"></span><button class="primary" type="submit">Save</button></div>
+        </form>
+        <div class="section">
+          <div class="section-title">Lead token</div>
+          <p class="muted">Your website or CRM sends new leads to <code>POST /api/leads</code> with <code>Authorization: Bearer &lt;token&gt;</code>. Current token: <span id="token-hint"></span></p>
+          <pre id="new-token" class="hidden" style="white-space: pre-wrap; word-break: break-all"></pre>
+          <button id="rotate-token" type="button">Create a new token</button>
+        </div>
+        <div class="section">
+          <div class="section-title">Delete this setup</div>
+          <p class="muted">Deletes its agent, its phone number, and its webhook. This cannot be undone.</p>
+          <button id="delete-client" class="danger" type="button">Delete setup</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
