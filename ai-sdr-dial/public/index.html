@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI SDR with Dial</title>
+  <link rel="icon" href="/avatar.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="landing">
+    <div class="landing-inner">
+      <img class="mark" src="/avatar.svg" alt="" />
+      <h1>Your AI SDR, with one number for all your leads.</h1>
+      <ul class="bullets">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H9l-5 4V5z" stroke-linejoin="round"/></svg>
+          <div><b>Reaches opted-in leads from the business's own number.</b> Your business gets one agent and one <a href="https://getdial.ai/?utm_source=agent37&amp;utm_medium=partner_docs&amp;utm_campaign=agent37_dial">Dial</a> number. The agent texts leads, qualifies them, and follows up when they go quiet.</div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>
+          <div><b>Books meetings and hands hot leads to a person.</b> Qualified leads get the booking link. Hot leads go straight to the team, and calls are handled by Dial's AI voice.</div>
+        </li>
+      </ul>
+      <a id="cta" class="link-cta" href="/start">Set up your AI SDR &rarr;</a>
+      <p class="footnote">An <a href="https://www.agent37.com/docs">Agent37</a> cookbook example, built with Dial.</p>
+    </div>
+  </main>
+  <script type="module">
+    const res = await fetch('/api/me');
+    if (res.ok) {
+      const me = await res.json();
+      const cta = document.getElementById('cta');
+      cta.textContent = me.setup.step === 'ready' ? `Open ${me.businessName} →` : `Finish setting up ${me.businessName} →`;
+      cta.href = me.setup.step === 'ready' ? '/app' : '/start';
+    }
+  </script>
+</body>
+</html>

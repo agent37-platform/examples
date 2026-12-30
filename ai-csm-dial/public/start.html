@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Set up | AI CSM with Dial</title>
+  <link rel="icon" href="/avatar.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="onboard">
+    <form id="client" class="card hidden">
+      <h2>Set up your AI CSM.</h2>
+      <p class="muted">Your business gets one agent on its own computer, and one phone number that talks to all of your customers.</p>
+      <label for="business">Business name</label>
+      <input id="business" autocomplete="organization" required />
+      <label for="offer">Product or service</label>
+      <textarea id="offer" rows="2" placeholder="Kitchen remodels and free in-home estimates"></textarea>
+      <label for="knowledge">Company context (optional)</label>
+      <p class="faint" style="margin: 2px 0 6px">Paste product docs, help center answers, pricing and plans, policies, onboarding guides, and FAQs. You can add files and pages later in Settings.</p>
+      <textarea id="knowledge" rows="5" placeholder="How to change a plan, billing dates, support hours, refund policy..."></textarea>
+      <label for="kb-files">Company docs as files (.md, .txt, .csv, optional)</label>
+      <input id="kb-files" type="file" multiple accept=".md,.markdown,.txt,.csv,text/markdown,text/plain,text/csv" />
+      <label for="kb-urls">Public pages to read once (help center, pricing, FAQ; one URL per line, optional)</label>
+      <textarea id="kb-urls" rows="2" placeholder="https://"></textarea>
+      <label for="help">Help center link (optional)</label>
+      <input id="help" type="url" placeholder="https://" />
+      <label for="agent-name">Name for the agent</label>
+      <input id="agent-name" value="Alex" required />
+      <label for="admin">Admin token</label>
+      <input id="admin" type="password" required />
+      <label class="row" style="gap: 8px; margin-top: 14px"><input id="consent" type="checkbox" style="width: auto" required /> <span>Customers added for this business have agreed to be texted.</span></label>
+      <p id="client-error" class="error-text"></p>
+      <div class="actions">
+        <a class="faint" href="/">Back</a>
+        <button class="primary" type="submit">Continue</button>
+      </div>
+    </form>
+
+    <section id="setup" class="card hidden">
+      <h2 id="setup-title">Setting up.</h2>
+      <p class="muted">About a minute. You can leave this page; setup keeps going.</p>
+      <ul id="steps" class="steps"></ul>
+      <p id="setup-error" class="error-text"></p>
+      <div class="actions">
+        <span></span>
+        <button id="retry" class="hidden" type="button">Try again</button>
+      </div>
+    </section>
+
+    <section id="done" class="card hidden">
+      <h2>The line is ready.</h2>
+      <div id="test-body"></div>
+      <div id="token-box" class="hidden" style="margin-top: 18px">
+        <div class="section-title">Customer token</div>
+        <p class="muted">Add customers through <code>POST /api/customers</code> with this token. It is shown once.</p>
+        <pre id="token" style="white-space: pre-wrap; word-break: break-all"></pre>
+      </div>
+      <div class="actions">
+        <span></span>
+        <a class="link-cta" href="/app">Open the dashboard &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { renderTestCard } from '/testcard.js';
+
+    const $ = (id) => document.getElementById(id);
+    const show = (id) => {
+      for (const part of ['client', 'setup', 'done']) $(part).classList.toggle('hidden', part !== id);
+    };
+    const STEPS = [
+      ['computer', 'Creating the agent'],
+      ['line', 'Getting a Dial number'],
+      ['webhook', 'Connecting texts and calls to it'],
+      ['persona', 'Writing the business instructions'],
+      ['restart', 'Starting the agent'],
+      ['texting', 'Making the test card'],
+    ];
+
+    function renderSetup(me) {
+      $('setup-title').textContent = me.setup.error ? 'Setup stopped.' : `Setting up ${me.businessName}.`;
+      $('steps').innerHTML = STEPS.map(([key, label]) => {
+        const state = me.setup.done.includes(key) ? 'done' : me.setup.step === key ? 'active' : '';
+        return `<li class="${state}"><span class="dot"></span>${label}</li>`;
+      }).join('');
+      $('setup-error').textContent = me.setup.error || '';
+      $('retry').classList.toggle('hidden', !me.setup.error);
+    }
+
+    async function refresh() {
+      const res = await fetch('/api/me');
+      if (!res.ok) return show('client');
+      const me = await res.json();
+      if (me.setup.step === 'ready') {
+        renderTestCard($('test-body'), me);
+        const token = sessionStorage.getItem('customerToken');
+        if (token) {
+          $('token').textContent = token;
+          $('token-box').classList.remove('hidden');
+        }
+        return show('done');
+      }
+      renderSetup(me);
+      show('setup');
+      if (!me.setup.error) setTimeout(refresh, 2000);
+    }
+
+    const readFiles = async (list) => Promise.all([...list].map(async (f) => ({ name: f.name, content: await f.text() })));
+    $('client').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      $('client-error').textContent = '';
+      const res = await fetch('/api/clients', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + $('admin').value },
+        body: JSON.stringify({
+          businessName: $('business').value,
+          offer: $('offer').value,
+          helpUrl: $('help').value,
+          knowledge: $('knowledge').value,
+          files: await readFiles($('kb-files').files),
+          urls: $('kb-urls').value,
+          agentName: $('agent-name').value,
+          consent: $('consent').checked,
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        }),
+      });
+      const body = await res.json().catch(() => null);
+      if (!res.ok && res.status !== 409) return ($('client-error').textContent = body?.error?.message || 'Could not set up the business.');
+      if (body?.customerToken) sessionStorage.setItem('customerToken', body.customerToken);
+      refresh();
+    });
+
+    $('retry').addEventListener('click', async () => {
+      await fetch('/api/setup/retry', { method: 'POST' });
+      refresh();
+    });
+
+    refresh();
+  </script>
+</body>
+</html>

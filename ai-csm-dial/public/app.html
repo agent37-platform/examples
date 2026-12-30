@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard | AI CSM with Dial</title>
+  <link rel="icon" href="/avatar.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="contact">
+        <div class="who">
+          <span class="initial" id="business-initial" aria-hidden="true"></span>
+          <div>
+            <div class="name" id="business-name"></div>
+            <div class="handle" id="agent-name"></div>
+          </div>
+        </div>
+        <div class="contact-rows">
+          <div class="contact-row">Customers text and call<span id="client-number"></span></div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#customers" data-view="customers">Customers</a>
+        <a href="#checkins" data-view="checkins">Check-ins</a>
+        <a href="#test" data-view="test">Test line</a>
+        <a href="#settings" data-view="settings">Settings</a>
+      </nav>
+      <div class="foot">Each customer has their own conversation with the agent.</div>
+    </aside>
+
+    <main class="main">
+      <header class="main-head">
+        <div>
+          <h2 id="view-title"></h2>
+          <div class="sub" id="view-sub"></div>
+        </div>
+        <button id="bell" class="bell ghost" type="button" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16zM10 20a2 2 0 0 0 4 0" stroke-linejoin="round"/></svg>
+          <span id="badge" class="badge hidden"></span>
+        </button>
+      </header>
+      <div id="panel" class="panel hidden"></div>
+
+      <section data-pane="customers" class="column hidden">
+        <form id="lead-form" class="section">
+          <div class="section-title">Add a customer</div>
+          <div class="row wrap" style="gap: 10px">
+            <input id="lead-name" placeholder="Name" style="flex: 1; min-width: 140px" />
+            <input id="lead-phone" type="tel" placeholder="+1 415 555 0100" style="flex: 1; min-width: 160px" required />
+          </div>
+          <div class="row wrap" style="gap: 10px; margin-top: 10px"><div style="flex: 1; min-width: 140px"><label for="lead-plan" style="margin-top: 0">Plan (optional)</label><input id="lead-plan" placeholder="Growth" /></div><div style="flex: 1; min-width: 160px"><label for="lead-renewal" style="margin-top: 0">Renewal date (optional)</label><input id="lead-renewal" type="date" title="Renewal date" /></div></div>
+          <label class="row" style="gap: 8px; margin-top: 10px"><input id="lead-onboarding" type="checkbox" style="width: auto" checked /> <span>New customer: send an onboarding check-in.</span></label>
+          <label class="row" style="gap: 8px; margin-top: 10px"><input id="lead-consent" type="checkbox" style="width: auto" required /> <span>This customer agreed to be texted.</span></label>
+          <p id="lead-error" class="error-text"></p>
+          <div class="row"><span class="spacer"></span><button class="primary" type="submit">Add and text</button></div>
+        </form>
+        <div class="section">
+          <div class="section-title">Customers <button id="leads-refresh" class="ghost" type="button">Refresh</button></div>
+          <div id="customers"></div>
+        </div>
+        <div id="thread" class="section hidden">
+          <div class="section-title"><span id="thread-title"></span> <button id="thread-call" class="ghost" type="button">Call with Dial</button> <button id="thread-walkthrough" class="ghost" type="button">Guided walkthrough</button> <button id="thread-booked" class="ghost" type="button">Mark resolved</button></div>
+          <div id="thread-messages" class="messages"></div>
+        </div>
+      </section>
+
+      <section data-pane="checkins" class="column hidden">
+        <div class="section">
+          <div class="section-title">Scheduled check-ins <button id="followups-refresh" class="ghost" type="button">Refresh</button></div>
+          <p class="muted">Each customer has one scheduled check-in: a health check-in, or a renewal check-in before the renewal date. Check-ins stop when the customer opts out or is escalated to the team.</p>
+          <div id="followups"></div>
+        </div>
+      </section>
+
+      <section data-pane="test" class="column hidden">
+        <div class="section" id="test-body"></div>
+      </section>
+
+      <section data-pane="settings" class="column hidden">
+        <form id="business-form" class="section">
+          <label for="set-business" style="margin-top: 0">Business name</label>
+          <input id="set-business" required />
+          <label for="set-agent">Name for the agent</label>
+          <input id="set-agent" required />
+          <label for="set-offer">Product or service</label>
+          <textarea id="set-offer" rows="2"></textarea>
+          <label for="set-knowledge">Company context (pasted notes)</label>
+          <textarea id="set-knowledge" rows="5"></textarea>
+          <label for="set-help">Help center link</label>
+          <input id="set-help" type="url" />
+          <label for="set-persona">Tone</label>
+          <textarea id="set-persona" rows="3"></textarea>
+          <div class="row" style="margin-top: 14px"><span id="business-note" class="faint"></span><span class="spacer"></span><button class="primary" type="submit">Save</button></div>
+        </form>
+        <form id="knowledge-form" class="section">
+          <h3 style="margin-top: 0">Company knowledge</h3>
+          <p class="muted">Everything the business gives the agent about the company: product docs, help center, pricing and plans, policies, onboarding guides, FAQs. The agent answers customers from it. It knows what you give it, so keep it current.</p>
+          <p id="kb-summary" class="faint"></p>
+          <ul id="kb-list" style="padding-left: 18px"></ul>
+          <label for="kb-files">Add files (.md, .txt, .csv)</label>
+          <input id="kb-files" type="file" multiple accept=".md,.markdown,.txt,.csv,text/markdown,text/plain,text/csv" />
+          <label for="kb-urls">Add public pages (one URL per line, read once)</label>
+          <textarea id="kb-urls" rows="2" placeholder="https://"></textarea>
+          <div class="row" style="margin-top: 14px"><span id="kb-note" class="faint"></span><span class="spacer"></span><button class="primary" type="submit">Add to company knowledge</button></div>
+        </form>
+        <div class="section">
+          <div class="section-title">Customer token</div>
+          <p class="muted">Your CRM sends customers to <code>POST /api/customers</code> with <code>Authorization: Bearer &lt;token&gt;</code>. Current token: <span id="token-hint"></span></p>
+          <pre id="new-token" class="hidden" style="white-space: pre-wrap; word-break: break-all"></pre>
+          <button id="rotate-token" type="button">Create a new token</button>
+        </div>
+        <div class="section">
+          <div class="section-title">Delete this setup</div>
+          <p class="muted">Deletes its agent, its phone number, and its webhook. This cannot be undone.</p>
+          <button id="delete-client" class="danger" type="button">Delete setup</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
