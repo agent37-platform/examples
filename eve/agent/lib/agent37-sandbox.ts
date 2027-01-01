@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { posix } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { gzipSync } from "node:zlib";
-import type { SandboxNetworkPolicy } from "eve/sandbox";
+import type { SandboxNetworkPolicy, SandboxNetworkRule } from "eve/sandbox";
 import {
   defineSandboxProvider,
   SANDBOX_AGENT_ENV,
@@ -394,14 +394,31 @@ status=$?; rm -rf ${dir}; exit $status`,
 
 function toNetwork(policy: SandboxNetworkPolicy) {
   if (typeof policy === "string") return policy;
-  const domains = Array.isArray(policy.allow) ? policy.allow : Object.keys(policy.allow ?? {});
-  const rules = Array.isArray(policy.allow) ? [] : Object.values(policy.allow ?? {}).flat();
-  if (rules.length > 0 || policy.subnets?.deny?.length) {
-    throw new Error("The Agent37 sandbox provider does not support request rules or denied subnets.");
+  if (policy.subnets?.deny?.length) {
+    throw new Error("The Agent37 sandbox provider does not support denied subnets.");
   }
-  if (domains.includes("*")) return "allow-all";
+  const sites: [string, readonly SandboxNetworkRule[]][] = Array.isArray(policy.allow)
+    ? policy.allow.map((domain) => [domain, []])
+    : Object.entries(policy.allow ?? {});
+  const rules = Object.fromEntries(
+    sites.filter(([, siteRules]) => siteRules.length > 0).map(([domain, siteRules]) => [domain, { headers: addedHeaders(domain, siteRules) }]),
+  );
+  const domains = sites.map(([domain]) => domain);
+  const open = domains.includes("*");
   const allow = [...domains, ...(policy.subnets?.allow ?? [])];
+  if (Object.keys(rules).length > 0) return open ? { rules } : { allow, rules };
+  if (open) return "allow-all";
   return allow.length > 0 ? { allow } : "deny-all";
+}
+
+function addedHeaders(domain: string, rules: readonly SandboxNetworkRule[]): Record<string, string> {
+  const headers = rules.flatMap((rule) => {
+    if (domain === "*" || rule.match || !("transform" in rule) || !rule.transform) {
+      throw new Error("The Agent37 sandbox provider only supports rules that add headers to every request of a named domain.");
+    }
+    return rule.transform.map((transform) => transform.headers);
+  });
+  return Object.assign({}, ...headers);
 }
 
 function byteStream() {
